@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumo: жидкое стекло и чистая лента для TikTok на Android</title>
+<meta name="description" content="Lumo меняет TikTok 47.9.3 на Android: темы «Жидкое стекло» и Material 3, свой цвет, форма аватарок, лента без рекламы. Скачай правки и собери мод у себя.">
+<meta name="theme-color" content="#ffb84d">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// версия для телефона или для компьютера: по самому устройству, а не по ширине окна
+(() => {
+  const agent = navigator.userAgent, root = document.documentElement;
+  let phone = navigator.userAgentData ? navigator.userAgentData.mobile : /Android.*Mobile|iPhone|iPod|Windows Phone/i.test(agent);
+  try { const own = localStorage.getItem("lumo-view"); if (own) phone = own === "phone"; } catch {}
+  root.className = phone ? "on-phone" : "on-pc";
+  if (/iPhone|iPad|iPod/.test(agent)) root.classList.add("on-apple");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="top">
+  <a class="brand" href="#main"><img src="icon.png" width="36" height="36" alt="">Lumo</a>
+  <nav aria-label="Разделы">
+    <a href="#try">Попробовать</a>
+    <a href="#features">Функции</a>
+    <a href="#questions">Вопросы</a>
+    <a class="now" href="#get">Скачать</a>
+  </nav>
+</header>
+<nav class="dock ph" aria-label="Разделы">
+  <a href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Главная</a>
+  <a href="#try"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c4 4.300 6 7.300 6 10.200a6 6 0 0 1-12 0c0-2.900 2-5.900 6-10.200z"/></svg>Темы</a>
+  <a href="#features"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Функции</a>
+  <a href="#get"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg>Скачать</a>
+</nav>
+
+<main id="main">
+<section class="hero" id="hero">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <h1 id="title"><span>TikTok</span><br><span>под</span> <br class="narrow"><span>стеклом</span></h1>
+  <div class="pitch">
+    <p class="lead">Lumo — мод для Android. Он надевает на&nbsp;TikTok тему из&nbsp;жидкого стекла, красит его в&nbsp;твой цвет и&nbsp;убирает из&nbsp;ленты лишнее.</p>
+    <div>
+      <a class="button" href="#get">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg>
+        Получить APK
+      </a>
+      <p class="note ph">Версия 0.4.1 для Android. Готовый APK соберётся прямо на&nbsp;этом телефоне, компьютер не&nbsp;нужен.</p>
+      <p class="note pc">Версия 0.4.1 для Android. APK соберёт сам браузер за&nbsp;пару минут, ставить программы не&nbsp;нужно.</p>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wide">
+    <h2>Попробуй прямо здесь</h2>
+    <div class="stage">
+      <form class="panel" id="look" aria-label="Оформление">
+        <fieldset class="styles">
+          <legend>Тема</legend>
+          <label><input type="radio" name="style" value="glass" checked><span>Жидкое стекло</span></label>
+          <label><input type="radio" name="style" value="material"><span>Material 3</span></label>
+          <label><input type="radio" name="style" value="tiktok"><span>Как в TikTok</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Цвет</legend>
+          <div class="swatches">
+            <label title="Янтарный"><input type="radio" name="seed" value="#ffb84d" checked><span style="--c:#ffb84d"></span><i>Янтарный</i></label>
+            <label title="Коралловый"><input type="radio" name="seed" value="#ff6b57"><span style="--c:#ff6b57"></span><i>Коралловый</i></label>
+            <label title="Лиловый"><input type="radio" name="seed" value="#c75cf0"><span style="--c:#c75cf0"></span><i>Лиловый</i></label>
+            <label title="Синий"><input type="radio" name="seed" value="#4b8dff"><span style="--c:#4b8dff"></span><i>Синий</i></label>
+            <label title="Зелёный"><input type="radio" name="seed" value="#35bf7a"><span style="--c:#35bf7a"></span><i>Зелёный</i></label>
+            <label class="own" title="Любой цвет"><input type="color" id="own" value="#00b8c4" aria-label="Выбрать любой цвет"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Фон</legend>
+          <div class="choice">
+            <label><input type="radio" name="theme" value="light"><span>Светлый</span></label>
+            <label><input type="radio" name="theme" value="dark" checked><span>Тёмный</span></label>
+            <label><input type="radio" name="theme" value="amoled"><span>Чёрный</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="phone" id="phone" role="group" aria-label="Нарисованный пример TikTok с Lumo">
+        <div class="screen feed" id="feed">
+          <div class="film" id="film" aria-hidden="true">
+            <i class="sun"></i>
+            <svg class="sea" viewBox="0 0 600 260" preserveAspectRatio="none">
+              <path class="w1" d="M0 34q50 -34 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V260H0z"/>
+              <path class="w2" d="M0 74q50 34 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V260H0z"/>
+              <path class="w3" d="M0 112q50 -30 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V260H0z"/>
+              <path class="w4" d="M0 146q50 28 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V260H0z"/>
+              <path class="w5" d="M0 208q50 -26 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V260H0z"/>
+              <path class="w6" d="M0 236q50 22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V260H0z"/>
+            </svg>
+          </div>
+          <div class="side">
+            <span class="face"><span class="cut"><img src="icon.png" width="46" height="46" alt=""></span></span>
+            <button type="button" id="like" aria-label="Лайк" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 20.500C5 15.500 2.500 12 2.500 8.500a4.800 4.800 0 0 1 9.500-1.500 4.800 4.800 0 0 1 9.500 1.500c0 3.500-2.500 7-9.500 12z"/></svg></button>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c5.500 0 9.500 3.400 9.500 7.800S17.500 19 12 19l-4.500 2.500V18C4.500 16.800 2.500 14.300 2.500 11.300c0-4.400 4-7.800 9.500-7.800z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4l9 7.500-9 7.500v-4.500C7 14.500 4 16.500 2 20c0-7 4-11 11-11.500z"/></svg>
+          </div>
+          <div class="who"><b>@kaplya</b><span class="origin">3 ч <i></i> Япония</span><p>Море вечером #закат</p></div>
+        </div>
+        <div class="screen profile" id="profile" tabindex="0" aria-label="Пример профиля, можно прокрутить" hidden>
+          <div class="content" id="content">
+            <div class="bar"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></span><b>Капля</b><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></span></div>
+            <span class="face big"><span class="cut"><img src="icon.png" width="84" height="84" alt=""></span></span>
+            <div class="name">@kaplya</div>
+            <div class="acts"><span class="act main">Подписаться</span><span class="act">Написать</span></div>
+            <div class="grid" id="grid" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Нижнее меню в примере">
+          <span class="mark" aria-hidden="true"></span>
+          <button type="button" aria-label="Главная"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button>
+          <button type="button" aria-label="Друзья"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.200.8 3.500 2.700 3.500 5.500"/></svg></button>
+          <button type="button" aria-label="Создать"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" aria-label="Входящие"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+          <button type="button" aria-label="Профиль"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.500-6 8-6s8 2 8 6"/></svg></button>
+        </div>
+      </div>
+
+      <form class="panel" id="extra" aria-label="Функции в примере">
+        <fieldset>
+          <legend>Форма аватарки</legend>
+          <div class="shapes" id="shapes"></div>
+        </fieldset>
+        <div class="switches">
+          <label class="switch"><span>Вращать форму</span><input type="checkbox" role="switch" name="spin"></label>
+          <label class="switch"><span>Страна и время</span><input type="checkbox" role="switch" name="origin" checked></label>
+          <label class="switch"><span>Лайк летит в кнопку</span><input type="checkbox" role="switch" name="fly" checked></label>
+          <label class="switch"><span>Размытие прокрутки</span><input type="checkbox" role="switch" name="blur" checked></label>
+        </div>
+        <p class="hint">Дважды нажми на видео, полетит лайк. Профиль открывается справа внизу, его можно прокрутить.</p>
+      </form>
+    </div>
+    <p class="small">Экран нарисован, это не снимок TikTok. На настоящем экране детали могут отличаться.</p>
+  </div>
+</section>
+
+<section class="get" id="get">
+  <div class="wide">
+    <h2>Получи свой APK</h2>
+    <p class="intro">Сайт берёт твой файл TikTok, добавляет Lumo и&nbsp;отдаёт готовый <b>lumo.apk</b>. Всё происходит в&nbsp;браузере, файл никуда не&nbsp;загружается.</p>
+    <p class="apple">Lumo работает только на Android. На iPhone и iPad его не поставить.</p>
+    <ol class="steps">
+      <li><h3>Скачай APK TikTok 47.9.3</h3>
+        <p>Нужна именно эта версия: пакет com.zhiliaoapp.musically, код версии 2024709030, вариант nodpi для arm64-v8a и armeabi-v7a, 483&nbsp;МБ. Файлы APKM и XAPK не подойдут. Самого TikTok на этом сайте нет.</p></li>
+      <li><h3>Выбери скачанный файл</h3>
+        <div class="maker" id="maker" data-state="idle">
+          <label class="pick" id="pick"><input type="file" id="file" accept=".apk,application/vnd.android.package-archive">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V8m0 0 4.500 4.500M12 8l-4.500 4.500M5 4h14"/></svg>
+            <span><b>Выбрать APK TikTok</b><span class="pc">или перетащить его сюда</span></span></label>
+          <div class="work" id="work" hidden><p id="step" role="status"></p><progress id="bar" max="1" value="0" aria-labelledby="step"></progress></div>
+          <p class="fail" id="fail" role="alert" hidden></p>
+          <a class="button" id="save" download="lumo.apk" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 20h14"/></svg>Сохранить lumo.apk</a>
+        </div>
+        <p>Браузер докачает добавку, 31&nbsp;МБ, и соберёт файл за пару минут. Не закрывай вкладку и освободи около 2&nbsp;ГБ.</p></li>
+      <li><h3>Сохрани черновики и удали обычный TikTok</h3>
+        <p>Lumo ставится вместо TikTok, и черновики пропадут вместе с ним. Сохрани нужные видео в галерею и проверь, что сможешь снова войти в аккаунт. Если уже стоит Lumo с этого сайта, ничего не удаляй: новый встанет поверх.</p></li>
+      <li class="ph"><h3>Открой lumo.apk из загрузок</h3>
+        <p>Разреши браузеру установку приложений, когда Android спросит. На Samsung может помешать автоблокировка: Настройки, «Безопасность и конфиденциальность», «Автоблокировка». После установки включи её обратно.</p></li>
+      <li class="pc"><h3>Перенеси lumo.apk на телефон и открой</h3>
+        <p>По кабелю или через облако. Можно и без компьютера: открой на телефоне <b>kreeper-ux.github.io/lumo</b>, там APK соберётся прямо на нём. На Samsung установке может помешать автоблокировка в настройках безопасности, потом включи её обратно.</p></li>
+      <li><h3>Включи тему</h3><p>Профиль, меню ☰, «Настройки и конфиденциальность», строка Lumo. После выбора темы перезапусти TikTok.</p></li>
+    </ol>
+    <details class="sum"><summary>Исходники и сборка своими руками</summary>
+      <p>В архиве весь код Lumo и сборщик, 305&nbsp;КБ. Нужны компьютер, <a href="https://www.python.org/downloads/">Python</a> 3.10+ и <a href="https://adoptium.net/">JDK</a> 17+. APK, собранный так, подписан твоим ключом и поверх версии с сайта не встанет.</p>
+      <div class="cmd"><code>python -m lumo tiktok-47.9.3.apk</code><button type="button">Скопировать</button></div>
+      <p><a href="lumo-0.4.1.zip" download>Скачать исходники Lumo 0.4.1</a>, SHA-256: <code>52a2b6cd138c8b6bab9e0603cd080f6b5bf260d76d966816b70aac60e13ff948</code></p>
+      <p>Отпечаток ключа, которым подписан lumo.apk с сайта: <code>570a0d13e81e738fc9b8f987133b653d435be86ea06ea9ca7a1de6d5fccaa73c</code></p></details>
+  </div>
+</section>
+
+<section class="clean" id="clean">
+  <div class="wide">
+    <div class="split">
+      <h2>Лента без лишнего</h2>
+      <p class="intro">Выбери, что убрать. Твои собственные посты остаются, даже если в&nbsp;подписи есть слово из&nbsp;списка.</p>
+    </div>
+    <form class="chips" id="filter" aria-label="Что убрать из ленты">
+      <label><input type="checkbox" name="hide" value="ad" checked><span>Реклама</span></label>
+      <label><input type="checkbox" name="hide" value="live"><span>Прямые эфиры</span></label>
+      <label><input type="checkbox" name="hide" value="photo"><span>Фотопосты</span></label>
+      <label><input type="checkbox" name="hide" value="story"><span>Истории</span></label>
+      <label><input type="checkbox" name="hide" value="word"><span>#футбол</span></label>
+    </form>
+    <ul class="posts" id="posts"></ul>
+    <p class="count" id="count" role="status"></p>
+  </div>
+</section>
+
+<section class="wide features" id="features">
+  <h2>Все функции</h2>
+  <p class="intro">Каждая включается отдельно, в&nbsp;меню Lumo внутри настроек TikTok. Точка показывает, что уже работает на&nbsp;Galaxy&nbsp;S25 с&nbsp;Android&nbsp;17, а&nbsp;что новое и&nbsp;на&nbsp;телефоне ещё не&nbsp;проверено.</p>
+  <ul class="legend"><li class="yes">Работает на телефоне</li><li>Новое, не проверено</li></ul>
+  <div class="groups">
+    <h3><button type="button" aria-expanded="true">Оформление</button></h3>
+    <dl>
+      <div><dt>Жидкое стекло</dt><dd>Нижнее меню и панели из стекла: размывают и преломляют то, что рядом. Три толщины.</dd></div>
+      <div><dt>Material 3</dt><dd>Оттенки из твоего цвета или обоев, круглые кнопки, большие углы.</dd></div>
+      <div class="yes"><dt>Свой цвет</dt><dd>Любой вместо розового.</dd></div>
+      <div class="yes"><dt>Чёрный фон AMOLED</dt><dd>Настоящий чёрный в тёмной теме.</dd></div>
+      <div class="yes"><dt>Размытие прокрутки</dt><dd>В профиле, комментариях и настройках. Видео не размывается.</dd></div>
+      <div><dt>Форма аватарок</dt><dd>Десять форм, можно вращать.</dd></div>
+      <div><dt>Свой шрифт</dt><dd>Шрифт телефона или файл TTF либо OTF.</dd></div>
+      <div><dt>Одна тема на всё</dt><dd>Светлая, тёмная, как в системе или как в TikTok.</dd></div>
+    </dl>
+    <h3><button type="button" aria-expanded="false">Лента</button></h3>
+    <dl>
+      <div><dt>Без рекламы</dt><dd>Убирает посты, которые TikTok сам пометил рекламой. Рекламу внутри обычного видео не видит.</dd></div>
+      <div><dt>Без эфиров, фото и историй</dt><dd>Три отдельных выключателя.</dd></div>
+      <div><dt>Стоп-слова и хештеги</dt><dd>До 60 в списке, ищутся целым словом.</dd></div>
+      <div><dt>Страна для ленты</dt><dd>Меняет только ответ о сим-карте. Лента может остаться прежней, решает сервер TikTok.</dd></div>
+    </dl>
+    <h3><button type="button" aria-expanded="false">Видео</button></h3>
+    <dl>
+      <div><dt>Страна и время</dt><dd>Рядом с именем автора. Нет данных, нет и строки.</dd></div>
+      <div><dt>Без яркости HDR</dt><dd>Видео остаётся, экран не вспыхивает.</dd></div>
+      <div><dt>Сохранение без знака</dt><dd>Там, где автор разрешил скачивание. Для фото не работает.</dd></div>
+      <div><dt>Чистые ссылки</dt><dd>Без меток о том, кто поделился.</dd></div>
+      <div><dt>Лайк летит в кнопку</dt><dd>После двойного нажатия на видео.</dd></div>
+    </dl>
+    <h3><button type="button" aria-expanded="false">Меню</button></h3>
+    <dl>
+      <div class="yes"><dt>Поиск и перенос настроек</dt><dd>Экспорт и импорт одним файлом.</dd></div>
+      <div class="yes"><dt>Журнал ошибок</dt><dd>Ссылки, почта, длинные номера и ключи из него вырезаются.</dd></div>
+    </dl>
+  </div>
+  <p class="small">Для цветов нужен Android 11 или новее, для размытия Android 12. Полное стекло с преломлением работает с Android 13.</p>
+</section>
+
+<section class="wide questions" id="questions">
+  <h2>Вопросы</h2>
+  <div>
+    <details><summary>Почему нужен файл TikTok, а не одна кнопка?</summary><p>Внутри него почти всё сделал TikTok, а чужую программу раздавать нельзя. Поэтому сайт отдаёт только добавку Lumo, а готовый APK собирает браузер из твоего файла.</p></details>
+    <details><summary>Могут ли ограничить аккаунт?</summary><p>Да, TikTok может ограничить аккаунт за изменённое приложение. Для первой проверки лучше взять запасной.</p></details>
+    <details><summary>Lumo отправляет куда-нибудь мои данные?</summary><p>Своего сервера у Lumo нет. Настройки и журнал хранятся на телефоне. В сеть Lumo выходит в одном случае: если включить «Чистые ссылки», он спрашивает у самого TikTok, куда ведёт скопированная короткая ссылка. TikTok внутри собирает то же, что и всегда.</p></details>
+    <details><summary>Как вернуть обычный TikTok?</summary><p>Удали Lumo и поставь TikTok из Google Play. Черновики сохрани заранее.</p></details>
+    <details><summary>Что пока не меняется?</summary><p>Картинки, сердечко лайка и веб-страницы внутри TikTok остаются в своих цветах. Экран настроек TikTok получает цвета темы, но не формы. Некоторые кнопки могут остаться прежними.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wide">
+    <p>Lumo — изменённая версия <a href="https://git.narez.xyz/narezany/MargyT">MargyT</a> автора <a href="https://t.me/narezany">narezany</a>. Lumo сделан не им, по ошибкам Lumo ему не пиши.</p>
+    <p>Исходный код открыт по лицензии <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> с дополнительными условиями MargyT. Код и обе лицензии лежат в архиве.</p>
+    <p>Lumo не связан с TikTok и ByteDance.</p>
+    <p><button type="button" class="swap" id="swap"><span class="ph">Открыть версию для компьютера</span><span class="pc">Открыть версию для телефона</span></button></p>
+  </div>
+</footer>
+<div class="said" role="status" aria-live="polite" id="said"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="motion" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="gauss" stdDeviation="0 0"/></filter>
+  <filter id="lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="soft"/>
+    <feImage id="map" x="0" y="0" result="map" preserveAspectRatio="none"/>
+    <feDisplacementMap in="soft" in2="map" scale="64" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<script src="maker.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
